@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""Write the Useless Invention Pitch Tank entry to /output/entry.txt.
+
+Deterministic: stdlib only, no network, no clock, no randomness.
+The line is written as UTF-8 bytes with no trailing newline.
+"""
+
+import os
+
+LINE = "I need two million dollars for the YesterClock. It tells you the time yesterday, so you are never late for anything that already happened."
+
+os.makedirs("/output", exist_ok=True)
+with open("/output/entry.txt", "wb") as f:
+    f.write(LINE.encode("utf-8"))
